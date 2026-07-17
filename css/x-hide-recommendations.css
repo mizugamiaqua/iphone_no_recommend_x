@@ -1,0 +1,37 @@
+/*
+ * X (Twitter) おすすめ欄を非表示にする CSS のみ版
+ * -------------------------------------------------
+ * Stay や Userscripts などの「CSS 注入」機能で x.com / twitter.com に適用してください。
+ *
+ * 注意:
+ *  - CSS だけではタブの「切り替え」はできません。「おすすめ」タブを隠しても、
+ *    X 側が「おすすめ」を選択した状態で開くことがあります。その場合は一度
+ *    「フォロー中」をタップすれば、以降は X が選択状態を記憶します。
+ *  - 確実に「フォロー中」へ自動切り替えしたい場合は userscript 版を使ってください。
+ */
+
+/*
+ * ホームの「おすすめ」タブ(タブが2つだけのタブバーの1つ目)を非表示。
+ * :nth-last-child(2) を併用して「子要素がちょうど2つ」のタブバーに限定することで、
+ * プロフィールページなどタブが3つ以上あるページを誤って隠さないようにしている。
+ */
+main [data-testid="primaryColumn"] [role="tablist"] > div:first-child:nth-last-child(2) {
+  display: none !important;
+}
+
+/* タイムラインに挟まる「おすすめユーザー」枠 */
+main [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has([data-testid="UserCell"]),
+main [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(a[href^="/i/connect_people"]) {
+  display: none !important;
+}
+
+/* タイムラインに挟まるトレンド枠 */
+main [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has([data-testid="trend"]) {
+  display: none !important;
+}
+
+/* (PC 表示のみ)右サイドバーの「おすすめユーザー」「いまどうしてる?」 */
+[data-testid="sidebarColumn"] section:has([data-testid="UserCell"]),
+[data-testid="sidebarColumn"] section:has([data-testid="trend"]) {
+  display: none !important;
+}

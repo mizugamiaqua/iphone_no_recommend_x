@@ -1,0 +1,22 @@
+! Title: X (Twitter) おすすめ欄 非表示フィルタ
+! Description: Xの「おすすめ」タブ・おすすめユーザー・トレンドを非表示にします(AdGuard for iOS などのユーザールール用)
+! Homepage: https://github.com/mizugamiaqua/iphone_no_recommend_x
+! Version: 1.0.0
+!
+! 使い方: AdGuard for iOS の「フィルタ」→「ユーザールール」に以下を貼り付けるか、
+! このファイルを「カスタムフィルタ」として追加してください。
+! :has() を使うルールは「高度な保護 (Advanced Protection)」を有効にすると安定して動作します。
+!
+! ホームの「おすすめ」タブ(タブが2つだけのタブバーの1つ目)
+x.com,twitter.com,mobile.twitter.com#?#main [data-testid="primaryColumn"] [role="tablist"] > div:first-child:nth-last-child(2)
+!
+! タイムラインに挟まる「おすすめユーザー」枠
+x.com,twitter.com,mobile.twitter.com#?#main [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has([data-testid="UserCell"])
+x.com,twitter.com,mobile.twitter.com#?#main [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has(a[href^="/i/connect_people"])
+!
+! タイムラインに挟まるトレンド枠
+x.com,twitter.com,mobile.twitter.com#?#main [data-testid="primaryColumn"] [data-testid="cellInnerDiv"]:has([data-testid="trend"])
+!
+! (PC表示のみ)右サイドバーのおすすめユーザー・トレンド
+x.com,twitter.com#?#[data-testid="sidebarColumn"] section:has([data-testid="UserCell"])
+x.com,twitter.com#?#[data-testid="sidebarColumn"] section:has([data-testid="trend"])
